@@ -1,0 +1,83 @@
+{
+  "name": "proscreen-annotator",
+  "version": "1.0.0",
+  "description": "ProScreen Annotator - Professional Windows Screen Drawing & Annotation Software with Neon Glow & Gradient Engine",
+  "main": "dist-electron/main/main.js",
+  "author": "ProScreen Annotator",
+  "license": "MIT",
+  "scripts": {
+    "clean": "node -e \"for (const d of ['dist','dist-electron','release']) require('fs').rmSync(d,{recursive:true,force:true})\"",
+    "dev": "vite",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.main.json",
+    "build": "npm run clean && npm run build:renderer && npm run build:electron",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.main.json --noEmit",
+    "electron:dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && tsc -p tsconfig.main.json && electron . --dev\"",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:dir": "npm run build && electron-builder --win --dir"
+  },
+  "dependencies": {
+    "framer-motion": "^12.4.7",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.1",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.proscreen.annotator",
+    "productName": "ProScreen Annotator",
+    "copyright": "Copyright © 2026 ProScreen Annotator",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "build/icon.png",
+      "build/icon.ico"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "ProScreen-Annotator-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ProScreen Annotator",
+      "uninstallDisplayName": "ProScreen Annotator",
+      "include": "build/installer.nsh",
+      "artifactName": "ProScreen-Annotator-Setup.exe"
+    },
+    "portable": {
+      "artifactName": "ProScreen-Annotator-Portable.exe"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build outputs & Windows installers
+dist/
+dist-electron/
+release/
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment & local IDE files
+.env
+.env.*
+.vscode/
+.idea/
+prompt.txt
+
